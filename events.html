@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang=zh-CN><head><meta charset=UTF-8><meta name=viewport content="width=device-width,initial-scale=1.0">
+<title>舆情与事件分析 | TSLA 深度分析</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel=stylesheet>
+<style>
+:root{--red:#ff385c;--dark:#222222;--gray:#6a6a6a;--light:#f2f2f2;--white:#ffffff;--border:#c1c1c1;--shadow:rgba(0,0,0,0.02)0px 0px 0px 1px,rgba(0,0,0,0.04)0px 2px 6px,rgba(0,0,0,0.1)0px 4px 8px;--hvr:rgba(0,0,0,0.08)0px 4px 12px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Helvetica,'Noto Sans SC',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:var(--dark);background:var(--white);line-height:1.8;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth}
+.nav-bar{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 2rem;background:var(--white);box-shadow:var(--shadow)}
+.nav-bar .brand{font-size:1.25rem;font-weight:700;color:var(--red);text-decoration:none;letter-spacing:-0.3px}
+.nav-bar .brand span{color:var(--dark)}
+.nav-links{display:flex;gap:1.5rem;align-items:center}
+.nav-links a{color:var(--gray);font-size:.875rem;font-weight:500;text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--dark)}
+.nav-links .pill-btn{background:var(--dark);color:var(--white);padding:6px 20px;border-radius:8px;font-size:.875rem;font-weight:500;text-decoration:none;transition:all .2s}
+.nav-links .pill-btn:hover{background:var(--red)}
+h1{font-size:clamp(1.75rem,3.5vw,2.5rem);font-weight:700;letter-spacing:-0.44px;line-height:1.4}
+h2{font-size:clamp(1.375rem,2.5vw,1.75rem);font-weight:700;letter-spacing:-0.3px;line-height:1.6;margin-bottom:1rem}
+h3{font-size:1.3125rem;font-weight:600;letter-spacing:-0.44px;line-height:1.5;margin-bottom:.75rem}
+h4{font-size:1rem;font-weight:600;letter-spacing:-0.18px;line-height:1.5;margin-bottom:.5rem}
+.container{max-width:960px;margin:0 auto;padding:0 1.5rem}
+section{padding:3rem 0}
+section.alt{background:var(--light)}
+.hero{padding:4rem 0 2rem}
+.hero .subtitle{font-size:1rem;font-weight:400;color:var(--gray);margin-top:.5rem;line-height:1.8}
+.hero .meta-row{display:flex;flex-wrap:wrap;gap:2rem;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(0,0,0,.06)}
+.hero .meta-item{display:flex;flex-direction:column}
+.hero .meta-item .label{font-size:.6875rem;font-weight:600;text-transform:uppercase;letter-spacing:.32px;color:var(--gray)}
+.hero .meta-item .value{font-size:1rem;font-weight:600;margin-top:.125rem}
+.card{background:var(--white);border-radius:20px;padding:1.5rem;margin-bottom:1rem;box-shadow:var(--shadow)}
+.card .card-sub{font-size:.75rem;font-weight:600;letter-spacing:.32px;text-transform:uppercase;color:var(--gray);margin-bottom:.75rem}
+table{width:100%;border-collapse:collapse;font-size:.875rem}
+th{text-align:left;font-weight:600;font-size:.75rem;color:var(--gray);padding:.5rem;border-bottom:1px solid rgba(0,0,0,.06)}
+td{padding:.5rem;border-bottom:1px solid rgba(0,0,0,.06);color:var(--dark);line-height:1.7}
+tr:last-child td{border-bottom:none}
+.table-num{font-weight:500;font-variant-numeric:tabular-nums;text-align:right}
+p{font-size:.9375rem;color:var(--dark);line-height:1.9}
+p.small,.small{font-size:.8125rem;color:var(--gray);line-height:1.8}
+.micro{font-size:.6875rem;color:var(--gray);letter-spacing:.32px;text-transform:uppercase;font-weight:600}
+.signal-tag{display:inline-flex;align-items:center;gap:.25rem;font-size:.75rem;font-weight:600;padding:.25rem .625rem;border-radius:14px}
+.signal-tag.bull{background:#e6f7f1;color:#006c4a}
+.signal-tag.bear{background:#fde8ea;color:#b91c1c}
+.signal-tag.warn{background:#fff3e0;color:#b45309}
+.signal-tag.neutral{background:#f2f2f2;color:var(--dark)}
+.btn-action{display:inline-block;background:var(--dark);color:var(--white);padding:8px 24px;border-radius:8px;font-size:.875rem;font-weight:500;text-decoration:none;transition:all .2s}
+.btn-action:hover{background:var(--red);box-shadow:var(--hvr)}
+.btn-red{display:inline-block;background:var(--red);color:var(--white);padding:8px 24px;border-radius:8px;font-size:.875rem;font-weight:500;text-decoration:none;transition:all .2s}
+.btn-red:hover{box-shadow:var(--hvr)}
+footer{padding:2rem 0;text-align:center;border-top:1px solid rgba(0,0,0,.06)}
+footer p{font-size:.75rem;color:var(--gray);line-height:1.6}
+.kv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.75rem}
+.kv-item{background:var(--light);border-radius:14px;padding:.875rem 1rem}
+.kv-item .kv-label{font-size:.6875rem;font-weight:600;text-transform:uppercase;letter-spacing:.32px;color:var(--gray)}
+.kv-item .kv-value{font-size:1.125rem;font-weight:600;margin-top:.125rem}
+.summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.strategy-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem}
+.tab-bar{display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.tab-btn{padding:8px 20px;border-radius:8px;font-size:.875rem;font-weight:500;border:1px solid var(--border);background:var(--white);color:var(--dark);cursor:pointer;transition:all .2s}
+.tab-btn:hover{border-color:var(--dark)}
+.tab-btn.active{background:var(--dark);color:var(--white);border-color:var(--dark)}
+.tab-content{display:none}
+.tab-content.active{display:block}
+.strategy-card{background:var(--white);border-radius:20px;padding:1.5rem;box-shadow:var(--shadow)}
+.strategy-card.recommended{border:2px solid var(--red)}
+.strategy-card h4{color:var(--dark)}
+.strategy-card.recommended h4{color:var(--red)}
+.price-bar{display:flex;align-items:center;gap:.75rem;padding:.375rem 0}
+.price-bar .plabel{font-size:.75rem;font-weight:600;color:var(--gray);min-width:3.25rem;text-align:right}
+.price-bar .track{flex:1;height:8px;background:rgba(0,0,0,.06);border-radius:980px;position:relative;overflow:hidden}
+.price-bar .track .fill{height:100%;border-radius:980px}
+.price-bar .track .fill.bull{background:var(--red)}
+.price-bar .track .fill.neutral{background:#86868b}
+.price-bar .track .fill.warn{background:#b45309}
+.price-bar .track .fill.danger{background:#b91c1c}
+.price-bar .track .fill.current{background:var(--dark)}
+.price-bar .track .marker{position:absolute;top:-4px;width:2px;height:16px;background:var(--dark);z-index:2;border-radius:1px}
+.price-bar .track .marker::after{content:'$379';position:absolute;top:-1.25rem;left:50%;transform:translateX(-50%);font-size:.625rem;font-weight:700;white-space:nowrap}
+.tagline-box{margin-top:1.5rem;padding:2rem;background:var(--light);border-radius:20px;text-align:center}
+.tagline-box .big{font-size:2.25rem;font-weight:700;letter-spacing:-0.44px;line-height:1.4;margin-top:.25rem}
+.chart-wrap{position:relative;width:100%;margin:.75rem 0}
+.chart-wrap canvas{width:100%;height:auto;border-radius:12px;display:block}
+.chart-legend{display:flex;gap:1.25rem;flex-wrap:wrap;margin-bottom:.5rem;font-size:.75rem;font-weight:500}
+.chart-legend span{display:flex;align-items:center;gap:.375rem}
+.chart-legend .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.hamburger{display:none}
+.table-wrap{width:100%}
+.table-wrap table{width:100%}
+@media(max-width:640px){
+  .nav-bar{padding:0 1rem;height:56px}
+  .hamburger{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;background:none;border:none;cursor:pointer;font-size:1.5rem;color:var(--dark);padding:0;border-radius:8px;transition:background .2s}
+  .hamburger:hover{background:var(--light)}
+  .nav-links{display:none;position:absolute;top:56px;left:0;right:0;background:var(--white);padding:.5rem 1rem 1rem;box-shadow:0 4px 12px rgba(0,0,0,.1);flex-direction:column;gap:.25rem;z-index:100}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.625rem .75rem;border-radius:8px;font-size:.9375rem;width:100%;color:var(--dark)!important}
+  .nav-links a:hover{background:var(--light)}
+  .nav-links .pill-btn{text-align:center;margin-top:.25rem}
+  .container{padding-left:1rem;padding-right:1rem}
+  section{padding:2rem 0}
+  .hero{padding:2.5rem 0 1.5rem}
+  .card{padding:1.125rem;border-radius:16px}
+  .summary-grid,.strategy-grid{grid-template-columns:1fr}
+  .kv-grid{grid-template-columns:repeat(2,1fr)}
+  .tagline-box .big{font-size:1.75rem}
+  .tagline-box{padding:1.5rem}
+  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -1rem;padding:0 1rem}
+  .table-wrap table{min-width:520px}
+  .strategy-card{padding:1.125rem}
+  .strategy-grid{gap:.75rem}
+  .summary-grid{gap:1rem}
+  .hero .meta-row{gap:1rem}
+  .hero .meta-item .value{font-size:.875rem}
+  h1{font-size:clamp(1.375rem,5vw,1.75rem)}
+  h2{font-size:clamp(1.125rem,4vw,1.375rem)}
+  h3{font-size:1.125rem}
+  p{font-size:.875rem}
+  .chart-legend{font-size:.6875rem;gap:.75rem}
+}
+</style></head><body>
+<nav class=nav-bar><a href=index.html class=brand>tsla<span>.</span></a>
+<button class="hamburger" onclick="this.nextElementSibling.classList.toggle('open')">☰</button>
+<div class=nav-links><a href=fundamental.html>财务</a><a href=technical.html>技术</a><a href=events.html>舆情</a><a href=index.html class=pill-btn>📊 总览</a></div></nav>
+<section class=hero><div class=container><p class=breadcrumb><a href="index.html">TSLA 深度分析</a> › <a href="舆情数据"></a></p><h1>舆情 &amp; 事件驱动分析</h1><p class=subtitle>每条新闻/事件均含可点击原文链接</p></div></section>
+<section><div class=container><h2>原始新闻标题</h2>
+<p class=small style=margin-bottom:1rem>Yahoo Finance TSLA News · 2026-06-27</p>
+<div class=card><div class=card-sub>Yahoo Finance 新闻流</div>
+<div class="table-wrap"><table><tr><th style=width:3rem>#</th><th>标题</th><th>来源</th><th>链接</th></tr>
+<tr><td>1</td><td>Jeff Bezos Challenges Elon Musk's Tesla And SpaceX With Zoox Robotaxi, Blue Origin Mars Push</td><td style=font-size:.75rem;color:var(--gray)>Benzinga</td><td><a href="https://finance.yahoo.com/technology/articles/jeff-bezos-challenges-elon-musk-023124277.html" target=_blank style=color:var(--red);font-size:.75rem>阅读全文 →</a></td></tr>
+<tr><td>2</td><td>Could a Third Stock Split Come in 2026?</td><td style=font-size:.75rem;color:var(--gray)>Motley Fool</td><td><a href="https://finance.yahoo.com/markets/stocks/articles/issuing-first-stock-split-2020-234000580.html" target=_blank style=color:var(--red);font-size:.75rem>阅读全文 →</a></td></tr>
+<tr><td>3</td><td>Dow Jones Futures: Market At Tipping Point — Tesla On Tap</td><td style=font-size:.75rem;color:var(--gray)>IBD</td><td><a href="https://finance.yahoo.com/m/4cf27c13-4e93-3dbe-b7ea-7f50e1d9d115/dow-jones-futures-market-at.html" target=_blank style=color:var(--red);font-size:.75rem>阅读全文 →</a></td></tr>
+<tr><td>4</td><td><strong>Tesla Expands Production In Germany, As VW Cuts 100,000 Jobs</strong></td><td style=font-size:.75rem;color:var(--gray)>行业媒体</td><td><a href="https://finance.yahoo.com/m/d1baff6b-8076-36c2-9039-885dd25c3407/tesla-expands-production-in.html" target=_blank style=color:var(--red);font-size:.75rem>阅读全文 →</a></td></tr>
+<tr><td>5</td><td>Tesla Stock Is Down This Year</td><td style=font-size:.75rem;color:var(--gray)>财经媒体</td><td><a href="https://finance.yahoo.com/markets/stocks/articles/tesla-stock-down-spacex-volatile-200500532.html" target=_blank style=color:var(--red);font-size:.75rem>阅读全文 →</a></td></tr>
+<tr><td>6</td><td>A $24,950 Electric Pickup Truck? Bezos-Backed Company Ready To Take On Tesla</td><td style=font-size:.75rem;color:var(--gray)>科技媒体</td><td><a href="https://finance.yahoo.com/technology/articles/24-950-electric-pickup-truck-180112203.html" target=_blank style=color:var(--red);font-size:.75rem>阅读全文 →</a></td></tr>
+<tr><td>7</td><td>Elon Musk and Tim Cook issue the same red alert over new crisis in America</td><td style=font-size:.75rem;color:var(--gray)>综合媒体</td><td><a href="https://finance.yahoo.com/economy/articles/elon-musk-tim-cook-issue-164500375.html" target=_blank style=color:var(--red);font-size:.75rem>阅读全文 →</a></td></tr>
+<tr><td>8</td><td><strong>Regulatory Rollback For Robotaxis — Help Tesla, Amazon, Google</strong></td><td style=font-size:.75rem;color:var(--gray)>权威政策媒体</td><td><a href="https://finance.yahoo.com/m/beb491ec-2ded-3ec9-8e60-748c35c74352/this-regulatory-rollback-for.html" target=_blank style=color:var(--red);font-size:.75rem>阅读全文 →</a></td></tr>
+<tr><td>9</td><td><strong>Tesla, Sunrun Team Up To Use Home Batteries And Solar To Power AI Data Centers</strong></td><td style=font-size:.75rem;color:var(--gray)>官方/行业</td><td><a href="https://finance.yahoo.com/energy/articles/tesla-sunrun-team-home-batteries-120037265.html" target=_blank style=color:var(--red);font-size:.75rem>阅读全文 →</a></td></tr>
+<tr><td>10</td><td>Great News For Tesla, Polestar Banned From The US</td><td style=font-size:.75rem;color:var(--gray)>行业媒体</td><td><a href="https://finance.yahoo.com/markets/stocks/articles/great-news-tesla-polestar-banned-135908854.html" target=_blank style=color:var(--red);font-size:.75rem>阅读全文 →</a></td></tr>
+<tr><td>11</td><td>Good News For Tesla Stock Fans</td><td style=font-size:.75rem;color:var(--gray)>InvestorPlace</td><td><a href="https://finance.yahoo.com/markets/stocks/articles/good-news-tesla-stock-fans-151730324.html" target=_blank style=color:var(--red);font-size:.75rem>阅读全文 →</a></td></tr>
+<tr><td>12</td><td>Tesla Has 2M Mobile Cameras, but Alphabet Has 10 Cities of Pure Driverless Data</td><td style=font-size:.75rem;color:var(--gray)>行业分析</td><td><a href="https://finance.yahoo.com/technology/ai/articles/tesla-2-million-mobile-cameras-141144558.html" target=_blank style=color:var(--red);font-size:.75rem>阅读全文 →</a></td></tr>
+</table></div></div>
+<h2>事件分级评估</h2>
+<div class=card style="border-left:4px solid #b45309"><div class=card-sub>S 级 — 重大事件（影响 ≥ 1 个月）</div>
+<div class="table-wrap"><table><tr><th>事件</th><th>方向</th><th>程度</th><th>来源</th><th>影响逻辑</th></tr>
+<tr><td><a href="https://finance.yahoo.com/m/beb491ec-2ded-3ec9-8e60-748c35c74352/this-regulatory-rollback-for.html" target=_blank style="color:var(--dark);font-weight:600;text-decoration:none">🇺🇸 Robotaxi 监管松绑</a></td><td style=text-align:center;color:#006c4a>⬆</td><td style=text-align:center;font-weight:700;color:#006c4a>+3</td><td><a href="https://finance.yahoo.com/m/beb491ec-2ded-3ec9-8e60-748c35c74352/this-regulatory-rollback-for.html" target=_blank style=color:var(--red);font-size:.75rem>阅读全文 →</a></td><td class=small>降低自动驾驶商业化门槛，直接打开 FSD/Robotaxi 估值叙事空间</td></tr>
+<tr><td><a href="https://finance.yahoo.com/m/d1baff6b-8076-36c2-9039-885dd25c3407/tesla-expands-production-in.html" target=_blank style="color:var(--dark);font-weight:600;text-decoration:none">🏭 德国工厂扩产 + 大众裁员 10 万</a></td><td style=text-align:center;color:#006c4a>⬆</td><td style=text-align:center;font-weight:700;color:#006c4a>+2</td><td><a href="https://finance.yahoo.com/m/d1baff6b-8076-36c2-9039-885dd25c3407/tesla-expands-production-in.html" target=_blank style=color:var(--red);font-size:.75rem>阅读全文 →</a></td><td class=small>竞争格局逆转：特斯拉逆势扩张，传统巨头收缩</td></tr>
+<tr><td><a href="https://finance.yahoo.com/energy/articles/tesla-sunrun-team-home-batteries-120037265.html" target=_blank style="color:var(--dark);font-weight:600;text-decoration:none">☀️ Tesla × Sunrun 合作</a></td><td style=text-align:center;color:#006c4a>⬆</td><td style=text-align:center;font-weight:700;color:#006c4a>+2</td><td><a href="https://finance.yahoo.com/energy/articles/tesla-sunrun-team-home-batteries-120037265.html" target=_blank style=color:var(--red);font-size:.75rem>阅读全文 →</a></td><td class=small>家用电池+太阳能为 AI 数据中心供电</td></tr>
+</table></div></div>
+<div class=card style="border-left:4px solid var(--red)"><div class=card-sub>A 级 — 重要事件（影响 3-10 交易日）</div>
+<div class="table-wrap"><table><tr><th>事件</th><th>方向</th><th>程度</th><th>来源</th><th>影响逻辑</th></tr>
+<tr><td><a href="https://finance.yahoo.com/technology/articles/jeff-bezos-challenges-elon-musk-023124277.html" target=_blank style="color:var(--dark);font-weight:600;text-decoration:none">🐦 Zoox Robotaxi（Bezos 系）公开挑战</a></td><td style=text-align:center;color:#b91c1c>⬇</td><td style=text-align:center;font-weight:700>-1</td><td><a href="https://finance.yahoo.com/technology/articles/jeff-bezos-challenges-elon-musk-023124277.html" target=_blank style=color:var(--red);font-size:.75rem>阅读全文 →</a></td><td class=small>竞争情绪冲击</td></tr>
+<tr><td><a href=https://finance.yahoo.com/quote/TSLA/ target=_blank style="color:var(--dark);font-weight:600;text-decoration:none">📉 特斯拉 6 月跌 14%</a></td><td style=text-align:center;color:#b91c1c>⬇</td><td style=text-align:center;font-weight:700>-2</td><td><a href=https://finance.yahoo.com/quote/TSLA/ target=_blank style=color:var(--red);font-size:.75rem>Yahoo →</a></td><td class=small>已反映在价格中</td></tr>
+<tr><td><a href="https://finance.yahoo.com/markets/stocks/articles/issuing-first-stock-split-2020-234000580.html" target=_blank style="color:var(--dark);font-weight:600;text-decoration:none">📊 第三次拆股讨论</a></td><td style=text-align:center;color:#006c4a>⬆</td><td style=text-align:center;font-weight:700>+1</td><td><a href="https://finance.yahoo.com/markets/stocks/articles/issuing-first-stock-split-2020-234000580.html" target=_blank style=color:var(--red);font-size:.75rem>阅读全文 →</a></td><td class=small>短期提振散户情绪</td></tr>
+</table></div></div>
+<div class=card><div class=card-sub>B 级 — 一般事件</div>
+<div class="table-wrap"><table><tr><th>事件</th><th>方向</th><th>程度</th><th>来源</th></tr>
+<tr><td>🚫 Polestar 被禁止进入美国市场</td><td style=text-align:center;color:#006c4a>⬆</td><td style=text-align:center;font-weight:700>+1</td><td><a href="https://finance.yahoo.com/markets/stocks/articles/great-news-tesla-polestar-banned-135908854.html" target=_blank style=color:var(--red);font-size:.75rem>阅读全文 →</a></td></tr>
+<tr><td>🛻 $24,950 电动皮卡挑战 Cybertruck</td><td style=text-align:center;color:#b91c1c>⬇</td><td style=text-align:center;font-weight:700>-1</td><td><a href="https://finance.yahoo.com/technology/articles/24-950-electric-pickup-truck-180112203.html" target=_blank style=color:var(--red);font-size:.75rem>阅读全文 →</a></td></tr>
+<tr><td>🤖 SpaceX AI 基础设施业务</td><td style=text-align:center;color:#006c4a>⬆</td><td style=text-align:center;font-weight:700>+1</td><td><a href="https://finance.yahoo.com/technology/ai/articles/beyond-rockets-spacexs-real-growth-134000731.html" target=_blank style=color:var(--red);font-size:.75rem>阅读全文 →</a></td></tr>
+</table></div></div>
+<h2>综合评估</h2>
+<div class=card style=background:var(--light)>
+<p style="display:flex;align-items:center;gap:.75rem;font-size:1.25rem;font-weight:700"><span class=signal-tag bull style=font-size:.875rem>🟢 偏多</span> 整体事件面偏多，Robotaxi 监管松绑为近期最重磅利好</p>
+<div style=margin-top:1rem;display:grid;grid-template-columns:1fr 1fr;gap:1rem>
+<div><p class=micro style=margin-bottom:.25rem>核心驱动</p><p class=small style=font-weight:600>Robotaxi 监管松绑（S 级 +3）</p></div>
+<div><p class=micro style=margin-bottom:.25rem>主要风险</p><p class=small style=font-weight:600>Q2 财报能否验证毛利率改善</p></div>
+</div></div><a href=index.html class=back-link>← 返回总览</a></div></section>
+<footer><div class=container><p>数据来源：富途 OpenD · Yahoo Finance · 数据截止 2026-06-26</p></div></footer>
+<script>
+document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('.nav-links').classList.remove('open')})});
+</script>
+</body></html>
